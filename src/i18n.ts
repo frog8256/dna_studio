@@ -15,9 +15,10 @@ export const languageKey = 'dna-studio-language'
 export function savedLanguage(): Language {
   try {
     const saved = localStorage.getItem(languageKey)
-    if (saved === 'en' || saved === 'ja') return saved
+    const language = languages.find(option => option === saved)
+    if (language) return language
   } catch { /* Storage may be disabled in a private browsing session. */ }
-  return 'ko'
+  return 'en'
 }
 
 export const LanguageContext = createContext<{
